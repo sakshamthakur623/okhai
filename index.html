@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Art Live Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="asciiCanvas" aria-label="ASCII art animation canvas"></canvas>
+        <video id="editVideo" class="edit-video hidden" src="udi_udi_edit.mp4" controls playsinline preload="metadata"></video>
+
+        <div class="overlay" id="startOverlay">
+          <div class="overlay-card">
+            <h1>Press Start</h1>
+            <div class="btn-stack">
+              <button id="startBtn" class="btn-start" type="button">
+                <span class="play-icon" aria-hidden="true">&#9654;</span>
+                START
+              </button>
+              <button id="editBtn" class="btn-edit" type="button">
+                <span class="play-icon" aria-hidden="true">&#9654;</span>
+                EDIT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="toggleBtn" class="ctrl-btn" type="button" disabled>Pause</button>
+        <button id="replayBtn" class="ctrl-btn" type="button" disabled>Replay</button>
+        <button id="homeBtn" class="ctrl-btn" type="button">Menu</button>
+        <div class="progress-wrap" aria-label="Playback progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <span class="time-label" id="timeLabel">0.0s / 10.0s</span>
+        <button id="traceToggleBtn" class="ctrl-btn" type="button" aria-expanded="true">Hide Trace</button>
+      </div>
+    </section>
+
+    <aside class="console" id="consolePanel" aria-label="Live code execution trace">
+      <div class="console-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="console-title">live code trace — app.js</span>
+      </div>
+      <pre class="console-body" id="consoleBody"></pre>
+    </aside>
+  </main>
+
+  <script src="frames.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
